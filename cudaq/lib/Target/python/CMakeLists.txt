@@ -46,9 +46,7 @@ target_sources(CUDAQTargetPython INTERFACE
 target_include_directories(CUDAQTargetPython INTERFACE
   "${CMAKE_CURRENT_SOURCE_DIR}"
   "${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_include_directories(CUDAQTargetPython SYSTEM INTERFACE
-  $<TARGET_PROPERTY:reflectcpp,INTERFACE_INCLUDE_DIRECTORIES>)
-target_link_libraries(CUDAQTargetPython INTERFACE CUDAQTargetCatalog)
+target_link_libraries(CUDAQTargetPython INTERFACE CUDAQTargetCatalog reflectcpp::headers)
 
 # The casters import `cudaq.core._target` at runtime.
 add_dependencies(CUDAQTargetPython CUDAQTargetPythonStaging)

@@ -23,10 +23,9 @@ FetchContent_Declare(
 )
 FetchContent_Declare(
   reflectcpp
-  GIT_REPOSITORY https://github.com/getml/reflect-cpp.git
+  GIT_REPOSITORY https://github.com/clockblocker/reflect-cpp.git
   # reflect-cpp
-  GIT_TAG 1327ef1d0b403f1424776da4c47bf0c7a6b0feaa
-  GIT_SUBMODULES ""
+  GIT_TAG upstream-queue-for-build-cmake
   EXCLUDE_FROM_ALL
 )
 
@@ -42,28 +41,9 @@ set(YAML_CPP_FORMAT_SOURCE OFF)
 # reflect-cpp: YAML support only, on top of the bundled header dependencies
 # (ctre, enchantum); never resolve dependencies through vcpkg.
 set(REFLECTCPP_BUILD_SHARED OFF)
-set(REFLECTCPP_INSTALL OFF)
 set(REFLECTCPP_YAML ON)
 set(REFLECTCPP_JSON OFF)
-set(REFLECTCPP_AVRO OFF)
-set(REFLECTCPP_BSON OFF)
-set(REFLECTCPP_CAPNPROTO OFF)
-set(REFLECTCPP_CBOR OFF)
-set(REFLECTCPP_CEREAL OFF)
-set(REFLECTCPP_CSV OFF)
-set(REFLECTCPP_FLEXBUFFERS OFF)
-set(REFLECTCPP_MSGPACK OFF)
-set(REFLECTCPP_PARQUET OFF)
-set(REFLECTCPP_XML OFF)
-set(REFLECTCPP_TOML OFF)
-set(REFLECTCPP_UBJSON OFF)
-set(REFLECTCPP_YAS OFF)
-set(REFLECTCPP_BOOST_SERIALIZATION OFF)
-set(REFLECTCPP_USE_VCPKG OFF)
-set(REFLECTCPP_USE_BUNDLED_DEPENDENCIES ON)
-set(REFLECTCPP_BUILD_TESTS OFF)
-set(REFLECTCPP_BUILD_BENCHMARKS OFF)
-set(REFLECTCPP_CHECK_HEADERS OFF)
+set(REFLECTCPP_HIDDEN_VISIBILITY ON)
 
 # Ordering matters: yaml-cpp is a dependency of reflect-cpp.
 FetchContent_MakeAvailable(yaml_cpp reflectcpp)
@@ -74,10 +54,10 @@ if (TARGET yaml-cpp)
     "$<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-Wno-covered-switch-default>")
 endif()
 
-# Private static libraries, with their symbols hidden from the shared library
-# that links them. SYSTEM keeps the upstream headers out of reach of the
+# Private static library, with its symbols hidden from the shared library
+# that links it. SYSTEM keeps the upstream headers out of reach of the
 # warnings-as-errors settings the root build applies to our own sources.
-foreach(_cudaq_target_dep IN ITEMS reflectcpp yaml-cpp)
+foreach(_cudaq_target_dep IN ITEMS yaml-cpp)
   if (TARGET ${_cudaq_target_dep})
     set_target_properties(${_cudaq_target_dep} PROPERTIES
       POSITION_INDEPENDENT_CODE ON
